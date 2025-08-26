@@ -1,0 +1,78 @@
+[2025-08-26 21:47:23] Starting migrate_region: TS=20250826-214723
+[2025-08-26 21:47:23] Reading MAIN config: /home/cbc/.auto-mcs/Servers/Optimally Optimized/config/region-migrator/config.json
+[2025-08-26 21:47:23] Reading LEGACY config: /home/cbc/.auto-mcs/Servers/Optimally Optimized (1)/config/region-migrator/config.json
+[2025-08-26 21:47:23] Auto-region resolved: DIM=overworld, FROM=(-1,0) via /home/cbc/.auto-mcs/Servers/Optimally Optimized (1)/config/region-migrator/legacy_region.json, TO=(0,0) via /home/cbc/.auto-mcs/Servers/Optimally Optimized/config/region-migrator/main_region.json
+[2025-08-26 21:47:23] Checking common Minecraft ports... (non-fatal)
+[2025-08-26 21:47:23] WARNING: Detected listening Minecraft-like port(s). Please ensure servers are stopped.
+[2025-08-26 21:47:23] Plan: dim=overworld, from=(-1,0), to=(0,0)
+[2025-08-26 21:47:23] Legacy world: /home/cbc/.auto-mcs/Servers/Optimally Optimized (1)/world
+[2025-08-26 21:47:23] Main world:   /home/cbc/.auto-mcs/Servers/Optimally Optimized/world
+[2025-08-26 21:47:23] Main server dir: /home/cbc/.auto-mcs/Servers/Optimally Optimized
+[2025-08-26 21:47:23] Legacy server dir: /home/cbc/.auto-mcs/Servers/Optimally Optimized (1)
+[2025-08-26 21:47:23] Backup keep: 10, RAM: 2G, dry-run: false
+[2025-08-26 21:47:23] + mkdir
+-p
+/home/cbc/Documents/region-migrator/region_migrator/backups/overworld/-1_0-20250826-214723
+[2025-08-26 21:47:23] Backing up destination region & data to /home/cbc/Documents/region-migrator/region_migrator/backups/overworld/-1_0-20250826-214723
+[2025-08-26 21:47:23] + cp
+-f
+--
+/home/cbc/.auto-mcs/Servers/Optimally Optimized/world/region/r.-1.0.mca
+/home/cbc/Documents/region-migrator/region_migrator/backups/overworld/-1_0-20250826-214723/
+[2025-08-26 21:47:23] + cp
+-f
+--
+/home/cbc/.auto-mcs/Servers/Optimally Optimized/world/entities/r.-1.0.mca
+/home/cbc/Documents/region-migrator/region_migrator/backups/overworld/-1_0-20250826-214723/
+[2025-08-26 21:47:23] + cp
+-f
+--
+/home/cbc/.auto-mcs/Servers/Optimally Optimized/world/poi/r.-1.0.mca
+/home/cbc/Documents/region-migrator/region_migrator/backups/overworld/-1_0-20250826-214723/
+[2025-08-26 21:47:23] + rm
+-rf
+/home/cbc/Documents/region-migrator/region_migrator/upgrade-tmp
+[2025-08-26 21:47:23] + mkdir
+-p
+/home/cbc/Documents/region-migrator/region_migrator/upgrade-tmp
+[2025-08-26 21:47:23] Copy legacy world to temp: /home/cbc/Documents/region-migrator/region_migrator/upgrade-tmp/world
+[2025-08-26 21:47:23] + cp
+-a
+/home/cbc/.auto-mcs/Servers/Optimally Optimized (1)/world
+/home/cbc/Documents/region-migrator/region_migrator/upgrade-tmp/world
+[2025-08-26 21:47:24] Using server jar: /home/cbc/.auto-mcs/Servers/Optimally Optimized/server.jar
+[2025-08-26 21:47:24] + java
+-Xmx2G
+-jar
+/home/cbc/.auto-mcs/Servers/Optimally Optimized/server.jar
+nogui
+--forceUpgrade
+--eraseCache
+--world
+/home/cbc/Documents/region-migrator/region_migrator/upgrade-tmp/world
+[2025-08-26 21:48:25] Shifting disabled: copying files with same region name.
+[2025-08-26 21:48:25] Copying upgraded region/poi/structures from temp upgraded world to main
+[2025-08-26 21:48:25] + cp
+-f
+--
+/home/cbc/Documents/region-migrator/region_migrator/upgrade-tmp/world/region/r.-1.0.mca
+/home/cbc/.auto-mcs/Servers/Optimally Optimized/world/region/r.-1.0.mca
+[2025-08-26 21:48:25] + mkdir
+-p
+/home/cbc/.auto-mcs/Servers/Optimally Optimized/world/entities
+[2025-08-26 21:48:25] + cp
+-f
+--
+/home/cbc/Documents/region-migrator/region_migrator/upgrade-tmp/world/entities/r.-1.0.mca
+/home/cbc/.auto-mcs/Servers/Optimally Optimized/world/entities/r.-1.0.mca
+[2025-08-26 21:48:25] + mkdir
+-p
+/home/cbc/.auto-mcs/Servers/Optimally Optimized/world/poi
+[2025-08-26 21:48:25] + cp
+-f
+--
+/home/cbc/Documents/region-migrator/region_migrator/upgrade-tmp/world/poi/r.-1.0.mca
+/home/cbc/.auto-mcs/Servers/Optimally Optimized/world/poi/r.-1.0.mca
+[2025-08-26 21:48:25] Done. Backups at: /home/cbc/Documents/region-migrator/region_migrator/backups/overworld/-1_0-20250826-214723
+[2025-08-26 21:48:25] Replaced (same name): /home/cbc/.auto-mcs/Servers/Optimally Optimized/world/region/r.-1.0.mca (and related POI/structures if present)
+[2025-08-26 21:48:25] You may now start the main server manually.

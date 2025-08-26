@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "region_migrator",
+  "version": "${version}",
+  "name": "Region Migrator",
+  "description": "Server-side bossbar guidance for region migration (MAIN/LEGACY).",
+  "authors": ["cbc"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["dev.cbc.region.RegionMigratorMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.14.0",
+    "fabric": "*"
+  },
+  "custom": {
+    "modmenu": { "badges": ["library"] }
+  }
+}
